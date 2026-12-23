@@ -149,3 +149,7 @@ git clone https://github.com/Tsuikyu/design_skills_for_llm.git
 ### ライセンス
 
 CC0 1.0 Universal（パブリックドメイン提供）。詳細は [LICENSE](LICENSE) を参照してください。
+
+## Subtraction discipline
+
+Every skill includes a "Subtraction discipline (AI UI anti-patterns)" section: AI-generated UI fails by addition, so critique the screen and delete more before presenting it. Style grammar stays; decoration added only to signal "designed" goes.

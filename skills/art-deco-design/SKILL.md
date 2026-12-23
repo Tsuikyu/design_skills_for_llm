@@ -131,6 +131,66 @@ each, changing only the material.
 }
 ```
 
+## Subtraction discipline (AI UI anti-patterns)
+
+AI-generated UI usually fails by addition: it decorates to look finished.
+Before presenting any screen, critique it and delete more. The style
+grammar in this file is not decoration and stays; what goes is everything
+added only to signal "designed".
+
+### Text
+- Delete all text the user can act without; do not over-explain,
+  especially with sublabels. Secondary explanation belongs in a tooltip,
+  not on the page.
+- One term per concept on every surface, in words users understand; never
+  leak codebase terms or tech jargon into the UI.
+- Show each fact once per page. Inputs need one label; add a sublabel
+  only for an error.
+- Plain, literal copy: no slogans, cute headings, or "X, not Y" phrasing.
+  Buttons name the exact action ("Create X", not "Submit").
+- No eyebrow labels, zero-padded numbering ("01", "02"), or all-caps
+  decoration. Never join words with separator characters
+  (`word · word`, `a | b`); use a layout that fits the content.
+
+### Less UI
+- As minimal as reasonably possible; a page must not feel busy.
+- Delete low-value data (counts, timestamps, KPI tiles, share bars)
+  unless the user can act on it.
+- Fewest borders possible, never nested. Never a colored left border
+  as an accent.
+- A badge only for an exception the user must notice, never for the
+  default case or plain metadata. Color only for meaning.
+- No glows, gradients, pulsing dots, or decorative icons unless this
+  style's grammar itself calls for them as structure. Never a generic
+  sparkles icon; pick an icon that matches the meaning.
+- Hide a section that does not apply; an empty state with a call to
+  action only when the user can add the missing data.
+
+### Layout and behavior
+- Proximity principle: related items close, larger gaps between groups.
+  Each control sits next to the thing it changes.
+- One dominant element per view; main content above the fold on a
+  14-inch laptop; check narrow widths.
+- Align exactly; sibling controls the same size; no layout shift
+  (reserve space for loading, hover, and selected states; never change
+  font weight on selection).
+- Full row clickable, with a cue visible before hover. Summary first;
+  cap long lists with "Show more".
+- One skeleton matching the final layout; never chain skeletons or
+  flash an empty state. One filled primary button per view. Never nest
+  modals. Keep tabs and filters in the URL.
+
+### Consistency and process
+- Reuse the existing component; apply each change to all sibling pages.
+  Simple but not bland: one strong visual anchor.
+- Logos instead of words for brands and integrations where possible.
+  Monospace only for literal machine text. Charts: straight lines,
+  square marks, isolated points always shown.
+- For a large redesign, draw about three structurally different options
+  first and wait for a choice before coding. Study real references
+  (for example Mobbin) before inventing.
+- When removing UI, clean up the obsolete plumbing behind it too.
+
 ## Motion behavior
 
 - Motion is ceremonial: sunburst rays fan open, curtains part
