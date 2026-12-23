@@ -30,6 +30,42 @@ decisions comfortable on any screen.
 - White space is functional: it gives the eye rest, creates rhythm, and marks
   areas of focus. Dense screens still need a legible rhythm.
 
+## Fluent 2 and WinUI: language versus framework (2026 state)
+
+Checked 2026-12-23: Microsoft has not announced a new design language
+replacing Fluent. The name that sounds like one is **WinUI** (Windows UI
+Library), and it is a framework, not a design language. Keep the two apart:
+
+- **Fluent 2** is the design language: principles, materials (mica, acrylic,
+  smoke), color, type, shape, elevation, and motion in this file.
+- **WinUI 3**, delivered through the Windows App SDK, is the recommended
+  native UI framework for new Windows desktop apps. It implements Fluent:
+  modern controls and styles, XAML with C# or C++, running on Windows 10
+  version 1809 and later, including Windows 11.
+- Designing "in WinUI" therefore means designing in Fluent with WinUI's
+  control set and behaviors: NavigationView, command bars, dialogs, mica and
+  acrylic backdrops, Segoe UI Variable, and system light/dark themes. Do not
+  invent a separate "Windows UI" visual style on top of Fluent.
+
+The 2026 movement is adoption, not a new language. Microsoft recommitted to
+WinUI as the native framework for Windows 11, moved mainline WinUI
+development into the open on GitHub, and is rewriting legacy shell surfaces
+with it: Start menu, Windows Search, the Run dialog, AutoPlay, File Explorer
+properties and context menus, and other Win32-era dialogs. The December 2026
+update shipped the WinUI 3 Search rebuild and a Fluent Run dialog. The
+design consequence is consistency arriving surface by surface: legacy
+dialogs, Metro-era flyouts, and Win32 chrome are being replaced by centered
+Fluent dialogs with rounded corners, system theme support, and consistent
+spacing. When designing Windows software in 2026, match the modern Fluent
+surfaces, not the legacy ones still being replaced.
+
+One related experiment: **Microsoft.UI.Reactor** (announced October 2026) is
+an experimental C#-first, declarative way to author WinUI interfaces without
+XAML, in the spirit of React, SwiftUI, and Jetpack Compose. It renders real
+WinUI controls, so the visual result is still Fluent. It does not replace
+WinUI or XAML, and its API may change. Treat it as an authoring method, not
+a style.
+
 ## Global spacing ramp
 
 ### Rules
